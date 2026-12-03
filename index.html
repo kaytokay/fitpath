@@ -658,7 +658,7 @@ let workouts = [];
 
 try { userData = JSON.parse(localStorage.getItem('fp_ud') || '{}'); } catch(e){}
 try { workouts = JSON.parse(localStorage.getItem('fp_wo') || '[]'); } catch(e){}
-try { const th = localStorage.getItem('fp_theme'); if(th) changeTheme(th, false); } catch(e){}
+try { const th = localStorage.getItem('fp_theme'); if(['cyber','indigo','ember','light'].includes(th)) changeTheme(th, false); } catch(e){}
 
 function save() {
   localStorage.setItem('fp_ud', JSON.stringify(userData));
@@ -667,11 +667,14 @@ function save() {
 
 // ── THEME ENGINE ───────────────────────────────────────────
 function changeTheme(name, store=true) {
+  if (!['cyber','indigo','ember','light'].includes(name)) return;
   if (name === 'cyber') document.documentElement.removeAttribute('data-theme');
   else document.documentElement.setAttribute('data-theme', name);
   const sel = document.getElementById('themeSelect');
   if (sel) sel.value = name;
-  if (store) localStorage.setItem('fp_theme', name);
+  if (store) {
+    try { localStorage.setItem('fp_theme', name); } catch(e){}
+  }
 }
 
 // ── PAGE NAVIGATION ────────────────────────────────────────
